@@ -1,0 +1,40 @@
+{
+  "name": "websec-gate",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI & CI security gate for static web apps: strict CSP, SHA-384/512 SRI verification, DOM sink checks, and PDF/asset PII leak scanning.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Peem Phetpimol (Peemkraft Studio)",
+  "homepage": "https://peemkraft.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/peemphetpimolzzz/websec-gate.git"
+  },
+  "keywords": [
+    "appsec",
+    "csp",
+    "sri",
+    "subresource-integrity",
+    "security-scanner",
+    "cli",
+    "ci-cd",
+    "static-site"
+  ],
+  "bin": {
+    "websec-gate": "./bin/websec-gate.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/scanner.mjs"
+    }
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "lint": "node --check bin/websec-gate.mjs && node --check src/config.mjs && node --check src/scanner.mjs && node --check src/reporter.mjs && node --check src/checks/csp.mjs && node --check src/checks/sri.mjs && node --check src/checks/html-safety.mjs && node --check src/checks/privacy.mjs",
+    "check": "npm run lint && npm test && node ./bin/websec-gate.mjs check ./examples/passing-site --config ./examples/passing-site/websec-gate.config.json"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "privacy": {
+    "scanPdfStreams": true,
+    "forbiddenPatterns": ["internal-secret.local", "confidential-draft"],
+    "ignoreFiles": ["websec-gate.config.json"]
+  }
+}
